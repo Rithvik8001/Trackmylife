@@ -1,12 +1,14 @@
+import type { ContentfulStatusCode } from "hono/utils/http-status";
+
 export default class ApiError extends Error {
-  statusCode: number;
+  statusCode: ContentfulStatusCode;
   errors: {
     path: string;
     message: string;
   }[];
 
   constructor(
-    statusCode: number,
+    statusCode: ContentfulStatusCode,
     message: string,
     errors: { path: string; message: string }[] = [],
   ) {

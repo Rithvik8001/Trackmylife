@@ -3,9 +3,10 @@ import { Hono } from "hono";
 import { prettyJSON } from "hono/pretty-json";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
-import authRouter from "./routes/auth/route";
+import routes from "./routes/route";
 import dbConnection from "./database/config/connection";
 import ApiError from "./utils/api-error";
+import ApiResponse from "./utils/api-response";
 
 const app = new Hono();
 
@@ -21,19 +22,21 @@ app.use(
 
 app.use(prettyJSON());
 
-app.route("/api/auth", authRouter);
+app.route("/api/v1", routes);
 
 await dbConnection();
 
 app.onError((err, c) => {
   if (err instanceof ApiError) {
     return c.json(
-      { success: false, message: err.message, errors: err.errors },
-      err.statusCode as 400,
+      new ApiResponse(err.statusCode, false, err.message, {
+        errors: err.errors,
+      }),
+      err.statusCode,
     );
   }
   console.error(err);
-  return c.json({ success: false, message: `Internal server error` }, 500);
+  return c.json(new ApiResponse(500, false, "Internal server error"), 500);
 });
 
 Bun.serve({
