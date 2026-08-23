@@ -5,6 +5,7 @@ import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import authRouter from "./routes/auth/route";
 import dbConnection from "./database/config/connection";
+import ApiError from "./utils/api-error";
 
 const app = new Hono();
 
@@ -23,6 +24,17 @@ app.use(prettyJSON());
 app.route("/api/auth", authRouter);
 
 await dbConnection();
+
+app.onError((err, c) => {
+  if (err instanceof ApiError) {
+    return c.json(
+      { success: false, message: err.message, errors: err.errors },
+      err.statusCode as 400,
+    );
+  }
+  console.error(err);
+  return c.json({ success: false, message: `Internal server error` }, 500);
+});
 
 Bun.serve({
   port: PORT,
