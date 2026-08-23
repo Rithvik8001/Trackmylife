@@ -1,33 +1,62 @@
-import { CLIENT_URL, PORT } from "./utils/env";
+import { CLIENT_URL, IS_PRODUCTION, PORT } from "./utils/env";
 import { Hono } from "hono";
 import { prettyJSON } from "hono/pretty-json";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { secureHeaders } from "hono/secure-headers";
+import { HTTPException } from "hono/http-exception";
 import routes from "./routes/route";
 import dbConnection from "./database/config/connection";
 import ApiError from "./utils/api-error";
 import ApiResponse from "./utils/api-response";
+import { pruneExpiredSessions } from "./services/session-service";
+import type { AppEnv } from "./types/app-env";
 
-const app = new Hono();
+const app = new Hono<AppEnv>();
 
 // middlewares
 app.use(logger());
+app.use(secureHeaders());
 app.use(
   `/api/*`,
   cors({
+    // A single explicit origin, never a reflected one: `credentials: true`
+    // alongside a wildcard or echoed Origin would let any site drive
+    // authenticated requests on the user's behalf.
     origin: CLIENT_URL,
+    allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowHeaders: ["Content-Type", "Authorization"],
     credentials: true,
+    maxAge: 600,
   }),
 );
 
-app.use(prettyJSON());
+if (!IS_PRODUCTION) {
+  app.use(prettyJSON());
+}
 
 app.route("/api/v1", routes);
 
 await dbConnection();
 
+const SIX_HOURS = 6 * 60 * 60 * 1000;
+const prune = () =>
+  pruneExpiredSessions().catch((err) =>
+    console.error("session prune failed", err),
+  );
+
+prune();
+setInterval(prune, SIX_HOURS).unref?.();
+
+app.notFound((c) =>
+  c.json(new ApiResponse(404, false, "Route not found"), 404),
+);
+
 app.onError((err, c) => {
   if (err instanceof ApiError) {
+    for (const [name, value] of Object.entries(err.headers)) {
+      c.header(name, value);
+    }
     return c.json(
       new ApiResponse(err.statusCode, false, err.message, {
         errors: err.errors,
@@ -35,6 +64,14 @@ app.onError((err, c) => {
       err.statusCode,
     );
   }
+
+  if (err instanceof HTTPException) {
+    return c.json(
+      new ApiResponse(err.status, false, err.message || "Request rejected"),
+      err.status,
+    );
+  }
+
   console.error(err);
   return c.json(new ApiResponse(500, false, "Internal server error"), 500);
 });

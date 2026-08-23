@@ -7,10 +7,13 @@ export const db = drizzle({ client });
 
 export default async function dbConnection() {
   try {
+    // SQLite ignores foreign keys unless asked. The sessions -> users cascade
+    // is what stops a deleted account leaving live refresh tokens behind.
+    await db.run(`PRAGMA foreign_keys = ON`);
     await db.run(`SELECT 1`);
     console.log(`database connection successful.`);
   } catch (err) {
-    console.error(`db connection successful`, err);
+    console.error(`database connection failed`, err);
     process.exit(1);
   }
 }
