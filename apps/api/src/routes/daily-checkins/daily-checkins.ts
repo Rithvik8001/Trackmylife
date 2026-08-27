@@ -9,8 +9,9 @@ import type { AppEnv } from "../../types/app-env";
 import { CLIENT_URL } from "../../utils/env";
 import {
   dailyCheckinDateParamsSchema,
+  dailyCheckinInsightsQuerySchema,
   dailyCheckinRangeSchema,
-  upsertDailyCheckinSchema,
+  saveDailyCheckinSchema,
 } from "../../validations/daily-checkin";
 import { validationHook } from "../../validations/validate";
 
@@ -24,18 +25,29 @@ dailyCheckinsRouter.use(
   rateLimitByUser({ name: "daily-checkins", limit: 240, windowMs: MINUTE }),
 );
 
+dailyCheckinsRouter.get(
+  "/insights",
+  rateLimitByUser({
+    name: "daily-checkin-insights",
+    limit: 60,
+    windowMs: MINUTE,
+  }),
+  zValidator("query", dailyCheckinInsightsQuerySchema, validationHook),
+  dailyCheckinController.getDailyCheckinInsights,
+);
+
 dailyCheckinsRouter.put(
   "/:entryDate",
   bodyLimit({ maxSize: 4 * 1024 }),
   zValidator("param", dailyCheckinDateParamsSchema, validationHook),
-  zValidator("json", upsertDailyCheckinSchema, validationHook),
-  dailyCheckinController.upsert,
+  zValidator("json", saveDailyCheckinSchema, validationHook),
+  dailyCheckinController.saveDailyCheckin,
 );
 
 dailyCheckinsRouter.get(
   "/",
   zValidator("query", dailyCheckinRangeSchema, validationHook),
-  dailyCheckinController.list,
+  dailyCheckinController.getDailyCheckins,
 );
 
 export default dailyCheckinsRouter;

@@ -1,36 +1,40 @@
 import type { Context } from "hono";
-import {
-  listDailyCheckins,
-  upsertDailyCheckin,
-} from "../services/daily-checkin-service";
+import * as dailyCheckinService from "../services/daily-checkin-service";
 import type { AppEnv } from "../types/app-env";
 import ApiResponse from "../utils/api-response";
 import type {
   DailyCheckinDateParams,
+  DailyCheckinInsightsQuery,
   DailyCheckinRange,
-  UpsertDailyCheckin,
+  SaveDailyCheckinInput,
 } from "../validations/daily-checkin";
 
-type UpsertContext = Context<
+type SaveDailyCheckinContext = Context<
   AppEnv,
   string,
   {
     out: {
       param: DailyCheckinDateParams;
-      json: UpsertDailyCheckin;
+      json: SaveDailyCheckinInput;
     };
   }
 >;
 
-type ListContext = Context<
+type GetDailyCheckinsContext = Context<
   AppEnv,
   string,
   { out: { query: DailyCheckinRange } }
 >;
 
-export async function upsert(c: UpsertContext) {
+type GetDailyCheckinInsightsContext = Context<
+  AppEnv,
+  string,
+  { out: { query: DailyCheckinInsightsQuery } }
+>;
+
+export async function saveDailyCheckin(c: SaveDailyCheckinContext) {
   const { entryDate } = c.req.valid("param");
-  const checkin = await upsertDailyCheckin(
+  const checkin = await dailyCheckinService.saveDailyCheckin(
     c.get("auth").userId,
     entryDate,
     c.req.valid("json"),
@@ -45,9 +49,12 @@ export async function upsert(c: UpsertContext) {
   );
 }
 
-export async function list(c: ListContext) {
+export async function getDailyCheckins(c: GetDailyCheckinsContext) {
   const range = c.req.valid("query");
-  const checkins = await listDailyCheckins(c.get("auth").userId, range);
+  const checkins = await dailyCheckinService.getDailyCheckinsForRange(
+    c.get("auth").userId,
+    range,
+  );
 
   c.header("Cache-Control", "private, no-store");
 
@@ -60,6 +67,27 @@ export async function list(c: ListContext) {
         count: checkins.length,
       },
     }),
+    200,
+  );
+}
+
+export async function getDailyCheckinInsights(
+  c: GetDailyCheckinInsightsContext,
+) {
+  const insights = await dailyCheckinService.getDailyCheckinInsights(
+    c.get("auth").userId,
+    c.req.valid("query"),
+  );
+
+  c.header("Cache-Control", "private, no-store");
+
+  return c.json(
+    new ApiResponse(
+      200,
+      true,
+      "Daily check-in insights retrieved",
+      insights,
+    ),
     200,
   );
 }

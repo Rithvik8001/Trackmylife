@@ -1,35 +1,10 @@
 import { z } from "zod";
+import {
+  differenceInCalendarDays,
+  isCalendarDate,
+} from "../utils/calendar-date";
 
-const ENTRY_DATE_PATTERN = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
-const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 const MAX_RANGE_ENTRIES = 366;
-
-function parseCalendarDate(value: string): Date {
-  const [year, month, day] = value.split("-").map(Number);
-  const parsed = new Date(0);
-  parsed.setUTCHours(0, 0, 0, 0);
-  parsed.setUTCFullYear(year!, month! - 1, day);
-  return parsed;
-}
-
-function isCalendarDate(value: string): boolean {
-  if (!ENTRY_DATE_PATTERN.test(value)) {
-    return false;
-  }
-
-  const [year, month, day] = value.split("-").map(Number);
-  const parsed = parseCalendarDate(value);
-
-  return (
-    parsed.getUTCFullYear() === year &&
-    parsed.getUTCMonth() === month! - 1 &&
-    parsed.getUTCDate() === day
-  );
-}
-
-function toEpochDay(value: string): number {
-  return parseCalendarDate(value).getTime() / MILLISECONDS_PER_DAY;
-}
 
 export const entryDateSchema = z
   .string()
@@ -39,7 +14,7 @@ export const dailyCheckinDateParamsSchema = z
   .object({ entryDate: entryDateSchema })
   .strict();
 
-export const upsertDailyCheckinSchema = z
+export const saveDailyCheckinSchema = z
   .object({
     rating: z.number().int().min(1).max(10),
     note: z
@@ -59,10 +34,9 @@ export const dailyCheckinRangeSchema = z
   })
   .strict()
   .superRefine(({ from, to }, context) => {
-    const firstDay = toEpochDay(from);
-    const lastDay = toEpochDay(to);
+    const rangeLength = differenceInCalendarDays(from, to);
 
-    if (firstDay > lastDay) {
+    if (rangeLength < 0) {
       context.addIssue({
         code: "custom",
         path: ["to"],
@@ -71,7 +45,7 @@ export const dailyCheckinRangeSchema = z
       return;
     }
 
-    if (lastDay - firstDay >= MAX_RANGE_ENTRIES) {
+    if (rangeLength >= MAX_RANGE_ENTRIES) {
       context.addIssue({
         code: "custom",
         path: ["to"],
@@ -80,8 +54,13 @@ export const dailyCheckinRangeSchema = z
     }
   });
 
+export const dailyCheckinInsightsQuerySchema = dailyCheckinRangeSchema;
+
 export type DailyCheckinDateParams = z.infer<
   typeof dailyCheckinDateParamsSchema
 >;
-export type UpsertDailyCheckin = z.infer<typeof upsertDailyCheckinSchema>;
+export type SaveDailyCheckinInput = z.infer<typeof saveDailyCheckinSchema>;
 export type DailyCheckinRange = z.infer<typeof dailyCheckinRangeSchema>;
+export type DailyCheckinInsightsQuery = z.infer<
+  typeof dailyCheckinInsightsQuerySchema
+>;
