@@ -3,6 +3,7 @@ import { Hono } from "hono";
 import { prettyJSON } from "hono/pretty-json";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
+import { requestId } from "hono/request-id";
 import { secureHeaders } from "hono/secure-headers";
 import { HTTPException } from "hono/http-exception";
 import routes from "./routes/route";
@@ -15,17 +16,23 @@ import type { AppEnv } from "./types/app-env";
 const app = new Hono<AppEnv>();
 
 // middlewares
+app.use(requestId());
 app.use(logger());
 app.use(secureHeaders());
 app.use(
   `/api/*`,
   cors({
-    // A single explicit origin, never a reflected one: `credentials: true`
-    // alongside a wildcard or echoed Origin would let any site drive
-    // authenticated requests on the user's behalf.
     origin: CLIENT_URL,
-    allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization"],
+    exposeHeaders: [
+      "Location",
+      "RateLimit-Limit",
+      "RateLimit-Remaining",
+      "RateLimit-Reset",
+      "Retry-After",
+      "X-Request-Id",
+    ],
     credentials: true,
     maxAge: 600,
   }),

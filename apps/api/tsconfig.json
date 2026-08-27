@@ -2,10 +2,15 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "Preserve",
+    "moduleResolution": "bundler",
     "moduleDetection": "force",
     "strict": true,
     "types": ["bun"],
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "noEmitOnError": true,
   },
+  "include": ["src/**/*.ts", "src/**/*.tsx"],
 }
