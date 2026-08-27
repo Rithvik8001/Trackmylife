@@ -8,6 +8,7 @@ import ApiError from "../utils/api-error";
 import { SALT_ROUNDS } from "../utils/env";
 import type { RequestContext } from "../utils/request-context";
 import { signAccessToken } from "../utils/tokens";
+import { uniqueViolationTarget } from "../utils/database-error";
 import { rateLimitStore, tooManyRequests } from "./rate-limit-store";
 import {
   RefreshTokenError,
@@ -63,27 +64,6 @@ const publicUserColumns = {
   email: usersTable.email,
   createdAt: usersTable.createdAt,
 };
-
-/**
- * Drizzle wraps driver errors, so the constraint text lives on `cause` rather
- * than the top-level message.
- */
-function uniqueViolationTarget(err: unknown): string | null {
-  let current: unknown = err;
-
-  for (let depth = 0; current instanceof Error && depth < 5; depth++) {
-    // Matched against the constraint line alone, not the whole error: Drizzle's
-    // message echoes the column list and bound params, so a naive search for
-    // "email" would match on every insert.
-    const match = current.message.match(/UNIQUE constraint failed:([^\n]*)/i);
-    if (match) {
-      return match[1]!;
-    }
-    current = current.cause;
-  }
-
-  return null;
-}
 
 function conflictError(field: "email" | "userName"): ApiError {
   return new ApiError(409, "Signup failed", [
