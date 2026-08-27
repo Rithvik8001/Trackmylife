@@ -1,12 +1,12 @@
 import { z } from "zod";
 import {
+  COUNT_LIMIT,
+  DECIMAL_LIMIT,
   normalizeMetricName,
   normalizeMetricUnit,
 } from "../domain/metric-templates";
 
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f-\u009f]/u;
-const COUNT_LIMIT = 1_000_000_000;
-const DECIMAL_LIMIT = 1_000_000_000_000;
 
 const metricNameSchema = z
   .string()

@@ -1,0 +1,891 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "id": "aaf5fc67-9f2d-4ace-8246-26fa179e5f50",
+  "prevIds": [
+    "14f872a0-a930-4605-b1e2-614c2c9e022f"
+  ],
+  "ddl": [
+    {
+      "name": "users",
+      "entityType": "tables"
+    },
+    {
+      "name": "sessions",
+      "entityType": "tables"
+    },
+    {
+      "name": "daily_checkins",
+      "entityType": "tables"
+    },
+    {
+      "name": "metric_definitions",
+      "entityType": "tables"
+    },
+    {
+      "name": "metric_entries",
+      "entityType": "tables"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "user_id",
+      "entityType": "columns",
+      "table": "users"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "user_name",
+      "entityType": "columns",
+      "table": "users"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "email",
+      "entityType": "columns",
+      "table": "users"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "password",
+      "entityType": "columns",
+      "table": "users"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "users"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "table": "users"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "session_id",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "user_id",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "token_hash",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "previous_token_hash",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "previous_token_expires_at",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "expires_at",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "absolute_expires_at",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "revoked_at",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "revoked_reason",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "0",
+      "generated": null,
+      "name": "rotation_count",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "user_agent",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "ip_address",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "last_used_at",
+      "entityType": "columns",
+      "table": "sessions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "checkin_id",
+      "entityType": "columns",
+      "table": "daily_checkins"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "user_id",
+      "entityType": "columns",
+      "table": "daily_checkins"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "entry_date",
+      "entityType": "columns",
+      "table": "daily_checkins"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "rating",
+      "entityType": "columns",
+      "table": "daily_checkins"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "note",
+      "entityType": "columns",
+      "table": "daily_checkins"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "daily_checkins"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "table": "daily_checkins"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "metric_id",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "user_id",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "template_key",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "template_version",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "name",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "normalized_name",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "category",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "value_type",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "unit",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "real",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "minimum_value",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "real",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "maximum_value",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "decimal_places",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "archived_at",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "table": "metric_definitions"
+    },
+    {
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "entry_id",
+      "entityType": "columns",
+      "table": "metric_entries"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "user_id",
+      "entityType": "columns",
+      "table": "metric_entries"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "metric_id",
+      "entityType": "columns",
+      "table": "metric_entries"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "entry_date",
+      "entityType": "columns",
+      "table": "metric_entries"
+    },
+    {
+      "type": "real",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "value",
+      "entityType": "columns",
+      "table": "metric_entries"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "created_at",
+      "entityType": "columns",
+      "table": "metric_entries"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "updated_at",
+      "entityType": "columns",
+      "table": "metric_entries"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "tableTo": "users",
+      "columnsTo": [
+        "user_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_sessions_user_id_users_user_id_fk",
+      "entityType": "fks",
+      "table": "sessions"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "tableTo": "users",
+      "columnsTo": [
+        "user_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_daily_checkins_user_id_users_user_id_fk",
+      "entityType": "fks",
+      "table": "daily_checkins"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "tableTo": "users",
+      "columnsTo": [
+        "user_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_metric_definitions_user_id_users_user_id_fk",
+      "entityType": "fks",
+      "table": "metric_definitions"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "tableTo": "users",
+      "columnsTo": [
+        "user_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_metric_entries_user_id_users_user_id_fk",
+      "entityType": "fks",
+      "table": "metric_entries"
+    },
+    {
+      "columns": [
+        "metric_id"
+      ],
+      "tableTo": "metric_definitions",
+      "columnsTo": [
+        "metric_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "nameExplicit": false,
+      "name": "fk_metric_entries_metric_id_metric_definitions_metric_id_fk",
+      "entityType": "fks",
+      "table": "metric_entries"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "name": "users_pk",
+      "table": "users",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "session_id"
+      ],
+      "nameExplicit": false,
+      "name": "sessions_pk",
+      "table": "sessions",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "checkin_id"
+      ],
+      "nameExplicit": false,
+      "name": "daily_checkins_pk",
+      "table": "daily_checkins",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "metric_id"
+      ],
+      "nameExplicit": false,
+      "name": "metric_definitions_pk",
+      "table": "metric_definitions",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "entry_id"
+      ],
+      "nameExplicit": false,
+      "name": "metric_entries_pk",
+      "table": "metric_entries",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        {
+          "value": "lower(\"user_name\")",
+          "isExpression": true
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "users_user_name_unique",
+      "entityType": "indexes",
+      "table": "users"
+    },
+    {
+      "columns": [
+        {
+          "value": "lower(\"email\")",
+          "isExpression": true
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "users_email_unique",
+      "entityType": "indexes",
+      "table": "users"
+    },
+    {
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "sessions_user_id_idx",
+      "entityType": "indexes",
+      "table": "sessions"
+    },
+    {
+      "columns": [
+        {
+          "value": "expires_at",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "sessions_expires_at_idx",
+      "entityType": "indexes",
+      "table": "sessions"
+    },
+    {
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false
+        },
+        {
+          "value": "entry_date",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "daily_checkins_user_entry_date_unique",
+      "entityType": "indexes",
+      "table": "daily_checkins"
+    },
+    {
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false
+        },
+        {
+          "value": "normalized_name",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "metric_definitions_user_name_unique",
+      "entityType": "indexes",
+      "table": "metric_definitions"
+    },
+    {
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false
+        },
+        {
+          "value": "template_key",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "metric_definitions_user_template_unique",
+      "entityType": "indexes",
+      "table": "metric_definitions"
+    },
+    {
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false
+        },
+        {
+          "value": "archived_at",
+          "isExpression": false
+        },
+        {
+          "value": "created_at",
+          "isExpression": false
+        },
+        {
+          "value": "metric_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "metric_definitions_user_active_created_idx",
+      "entityType": "indexes",
+      "table": "metric_definitions"
+    },
+    {
+      "columns": [
+        {
+          "value": "metric_id",
+          "isExpression": false
+        },
+        {
+          "value": "entry_date",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "name": "metric_entries_metric_date_unique",
+      "entityType": "indexes",
+      "table": "metric_entries"
+    },
+    {
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false
+        },
+        {
+          "value": "entry_date",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "metric_entries_user_date_idx",
+      "entityType": "indexes",
+      "table": "metric_entries"
+    },
+    {
+      "value": "\"rating\" BETWEEN 1 and 10",
+      "name": "daily_checkins_rating_range",
+      "entityType": "checks",
+      "table": "daily_checkins"
+    },
+    {
+      "value": "\"entry_date\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'",
+      "name": "daily_checkins_entry_date_format",
+      "entityType": "checks",
+      "table": "daily_checkins"
+    },
+    {
+      "value": "\"note\" IS NULL OR length(\"note\") <= 1000",
+      "name": "daily_checkins_note_length",
+      "entityType": "checks",
+      "table": "daily_checkins"
+    },
+    {
+      "value": "(\"template_key\" IS NULL AND \"template_version\" IS NULL AND \"category\" = 'custom') OR (\"template_key\" IS NOT NULL AND \"template_version\" > 0 AND \"category\" <> 'custom')",
+      "name": "metric_definitions_template_provenance",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "length(\"name\") BETWEEN 1 AND 80 AND length(\"normalized_name\") BETWEEN 1 AND 80",
+      "name": "metric_definitions_name_length",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "\"unit\" IS NULL OR length(\"unit\") BETWEEN 1 AND 24",
+      "name": "metric_definitions_unit_length",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "\"template_key\" IS NULL OR length(\"template_key\") BETWEEN 1 AND 64",
+      "name": "metric_definitions_template_key_length",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "\"category\" IN ('activity', 'recovery', 'nutrition', 'wellness', 'digital_wellbeing', 'productivity', 'lifestyle', 'custom')",
+      "name": "metric_definitions_category",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "\"value_type\" IN ('count', 'decimal', 'duration', 'scale')",
+      "name": "metric_definitions_value_type",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "\"minimum_value\" IS NULL OR \"maximum_value\" IS NULL OR \"minimum_value\" < \"maximum_value\"",
+      "name": "metric_definitions_bound_order",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "\"decimal_places\" BETWEEN 0 AND 3 AND (\"value_type\" = 'decimal' OR \"decimal_places\" = 0)",
+      "name": "metric_definitions_decimal_places",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "(\"value_type\" = 'count' AND (\"minimum_value\" IS NULL OR (\"minimum_value\" BETWEEN 0 AND 1000000000 AND \"minimum_value\" = CAST(\"minimum_value\" AS INTEGER))) AND (\"maximum_value\" IS NULL OR (\"maximum_value\" BETWEEN 0 AND 1000000000 AND \"maximum_value\" = CAST(\"maximum_value\" AS INTEGER)))) OR (\"value_type\" = 'decimal' AND (\"minimum_value\" IS NULL OR \"minimum_value\" BETWEEN -1000000000000 AND 1000000000000) AND (\"maximum_value\" IS NULL OR \"maximum_value\" BETWEEN -1000000000000 AND 1000000000000)) OR (\"value_type\" = 'duration' AND \"unit\" = 'minutes' AND \"minimum_value\" = 0 AND \"maximum_value\" = 1440 AND \"decimal_places\" = 0) OR (\"value_type\" = 'scale' AND \"unit\" IS NULL AND \"minimum_value\" BETWEEN 1 AND 10 AND \"maximum_value\" BETWEEN 1 AND 10 AND \"minimum_value\" = CAST(\"minimum_value\" AS INTEGER) AND \"maximum_value\" = CAST(\"maximum_value\" AS INTEGER) AND \"decimal_places\" = 0)",
+      "name": "metric_definitions_type_configuration",
+      "entityType": "checks",
+      "table": "metric_definitions"
+    },
+    {
+      "value": "\"entry_date\" GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'",
+      "name": "metric_entries_entry_date_format",
+      "entityType": "checks",
+      "table": "metric_entries"
+    }
+  ],
+  "renames": []
+}

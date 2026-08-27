@@ -36,7 +36,7 @@ const metricPublicColumns = {
 
 type PublicMetricRow = Pick<MetricDefinition, keyof typeof metricPublicColumns>;
 
-function toPublicMetric(metric: PublicMetricRow) {
+export function toPublicMetric(metric: PublicMetricRow) {
   return {
     ...metric,
     kind:
@@ -48,6 +48,27 @@ function toPublicMetric(metric: PublicMetricRow) {
         ? ("active" as const)
         : ("archived" as const),
   };
+}
+
+export type PublicMetric = ReturnType<typeof toPublicMetric>;
+
+export async function getOwnedMetric(userId: string, metricId: string) {
+  const [metric] = await db
+    .select(metricPublicColumns)
+    .from(metricDefinitionsTable)
+    .where(
+      and(
+        eq(metricDefinitionsTable.metricId, metricId),
+        eq(metricDefinitionsTable.userId, userId),
+      ),
+    )
+    .limit(1);
+
+  if (!metric) {
+    throw new ApiError(404, "Metric not found");
+  }
+
+  return metric;
 }
 
 function duplicateMetricError(path: "name" | "templateKey", message: string) {

@@ -1,5 +1,7 @@
 export const METRIC_TEMPLATE_VERSION = 1;
 export const MAX_ACTIVE_METRICS = 25;
+export const COUNT_LIMIT = 1_000_000_000;
+export const DECIMAL_LIMIT = 1_000_000_000_000;
 
 export const METRIC_VALUE_TYPES = [
   "count",
